@@ -1,343 +1,531 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Audition Registration | 9 Works Theatrical</title>
-    <meta name="title" content="Audition Registration | 9 Works Theatrical">
-    <meta name="description" content="Register for upcoming auditions with 9 Works Theatrical.">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>9 Works Theatrical — Audition Registration</title>
+  <style>
+    :root {
+      --brand-blue: #0054a6;
+      --brand-blue-dark: #003e7e;
+      --bg-page: #f5f7fa;
+      --bg-card: #ffffff;
+      --text-main: #1d1d1f;
+      --text-muted: #555555;
+      --border-light: #d2d7df;
+      --error-red: #c62828;
+      --error-bg: #ffebee;
+      --success-green: #1b5e20;
+      --success-bg: #e8f5e9;
+      --warn-amber: #7a4f01;
+      --warn-bg: #fff8e1;
+    }
 
-    <link rel="icon" type="image/png" href="https://9workstheatrical.com/images/favicon.png">
+    * {
+      box-sizing: border-box;
+    }
 
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
-    
-    <style>
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap');
-        :root { --nine-works-blue: #0054a6; }
-        body { font-family: 'Inter', sans-serif; background-color: #f8fafc; color: #1d1d1f; margin: 0; min-height: 100vh; }
-    </style>
+    body {
+      margin: 0;
+      padding: 32px 16px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 680px;
+      margin: 0 auto;
+      background: var(--bg-card);
+      border-radius: 10px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+      overflow: hidden;
+    }
+
+    .header {
+      background-color: var(--brand-blue);
+      color: #ffffff;
+      padding: 28px 32px;
+      text-align: center;
+    }
+
+    .header h1 {
+      margin: 0 0 6px;
+      font-size: 1.5rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .header p {
+      margin: 0;
+      font-size: 0.95rem;
+      opacity: 0.92;
+    }
+
+    .content {
+      padding: 28px 32px 36px;
+    }
+
+    .notice-box {
+      background: #f4f7fb;
+      border-left: 4px solid var(--brand-blue);
+      padding: 14px 16px;
+      margin-bottom: 24px;
+      font-size: 0.92rem;
+      color: var(--text-main);
+    }
+
+    .notice-box strong {
+      color: var(--brand-blue);
+    }
+
+    .section-title {
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--brand-blue);
+      margin: 28px 0 14px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .section-title:first-of-type {
+      margin-top: 0;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 16px;
+    }
+
+    @media (max-width: 600px) {
+      .grid-2, .grid-3 {
+        grid-template-columns: 1fr;
+      }
+      .content, .header {
+        padding: 22px 20px;
+      }
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--text-main);
+    }
+
+    label .req {
+      color: var(--error-red);
+    }
+
+    .helper {
+      display: block;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: -2px;
+      margin-bottom: 6px;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="tel"],
+    input[type="number"],
+    input[type="date"],
+    textarea {
+      width: 100%;
+      padding: 10px 12px;
+      font-size: 0.95rem;
+      font-family: inherit;
+      color: var(--text-main);
+      background: #ffffff;
+      border: 1px solid var(--border-light);
+      border-radius: 6px;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    input:focus,
+    textarea:focus {
+      outline: none;
+      border-color: var(--brand-blue);
+      box-shadow: 0 0 0 3px rgba(0, 84, 166, 0.12);
+    }
+
+    textarea {
+      min-height: 88px;
+      resize: vertical;
+    }
+
+    /* Hidden honeypot field */
+    .hp-field {
+      position: absolute;
+      left: -9999px;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+    }
+
+    .btn-submit {
+      width: 100%;
+      padding: 14px 20px;
+      margin-top: 12px;
+      font-size: 1rem;
+      font-weight: 700;
+      color: #ffffff;
+      background-color: var(--brand-blue);
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+
+    .btn-submit:hover:not(:disabled) {
+      background-color: var(--brand-blue-dark);
+    }
+
+    .btn-submit:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    .status-banner {
+      display: none;
+      padding: 18px 20px;
+      border-radius: 8px;
+      margin-top: 20px;
+      font-size: 0.95rem;
+    }
+
+    .status-banner.error {
+      display: block;
+      background: var(--error-bg);
+      color: var(--error-red);
+      border: 1px solid #ef9a9a;
+    }
+
+    .status-banner.warn {
+      display: block;
+      background: var(--warn-bg);
+      color: var(--warn-amber);
+      border: 1px solid #ffe082;
+    }
+
+    .status-banner.success {
+      display: block;
+      background: var(--success-bg);
+      color: var(--success-green);
+      border: 1px solid #a5d6a7;
+    }
+
+    .slot-card {
+      background: #ffffff;
+      border: 1px solid #c8e6c9;
+      border-radius: 6px;
+      padding: 14px 16px;
+      margin-top: 12px;
+      color: var(--text-main);
+    }
+
+    .slot-card .slot-num {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--brand-blue);
+    }
+
+    .closed-box {
+      text-align: center;
+      padding: 36px 20px;
+    }
+
+    .closed-box h2 {
+      margin-top: 0;
+      color: var(--brand-blue);
+    }
+  </style>
 </head>
-<body class="py-12 px-4 sm:px-6 flex flex-col justify-between">
+<body>
 
-    <header class="text-center mb-8">
-        <a href="https://9workstheatrical.com">
-            <img src="https://drive.google.com/thumbnail?id=1P6GlMPvfrKxeZdelIfjHhY378yYHA9bz&sz=w300" class="w-36 mx-auto hover:opacity-80 transition-opacity" alt="9 Works Theatrical Logo">
-        </a>
-    </header>
+  <div class="container">
+    <div class="header">
+      <h1>9 Works Theatrical</h1>
+      <p>Audition Registration Form &bull; December 1–2, 2026</p>
+    </div>
 
-    <main class="max-w-3xl mx-auto w-full my-auto">
-        <div class="text-center mb-8">
-            <span class="px-6 py-2 rounded-full bg-blue-50 text-[var(--nine-works-blue)] text-xs font-black uppercase tracking-widest">Audition Dates: December 1 &amp; 2, 2026</span>
-            <h1 class="text-3xl md:text-4xl font-extrabold text-[var(--nine-works-blue)] mt-4 mb-2">Audition Registration</h1>
-            <p class="text-zinc-500 text-sm max-w-lg mx-auto">Complete the form below to secure your audition slot. Slots are assigned automatically on a first-come, first-served basis.</p>
+    <div class="content" id="mainContent">
+      <div class="notice-box">
+        <strong>Eligibility &amp; Slot Assignment:</strong> Auditions are open to performers with prior theatre or live performance experience. Time slots on <strong>December 1–2, 2026</strong> are assigned automatically in order of registration. Please screenshot your confirmation screen once submitted.
+      </div>
+
+      <form id="auditionForm" novalidate>
+        <!-- Honeypot anti-bot field -->
+        <div class="hp-field" aria-hidden="true">
+          <label for="website_url">Website</label>
+          <input type="text" id="website_url" name="website_url" tabindex="-1" autocomplete="off" />
         </div>
 
-        <div class="bg-white rounded-3xl p-6 sm:p-10 shadow-xl border border-slate-100">
-            <form id="auditionForm" class="hidden">
-                
-                <!-- PERSONAL DETAILS -->
-                <h2 class="text-xs font-black uppercase tracking-widest text-[var(--nine-works-blue)] border-b border-zinc-100 pb-2 mb-5">Personal Information</h2>
-                
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mb-5">
-                    <div>
-                        <label for="lastName" class="block font-semibold text-xs uppercase tracking-wider text-zinc-600 mb-2">Last Name *</label>
-                        <input type="text" id="lastName" required placeholder="Dela Cruz" class="w-full px-4 py-3 rounded-xl border border-zinc-200 focus:border-[var(--nine-works-blue)] focus:ring-2 focus:ring-blue-100 outline-none transition-all text-sm">
-                    </div>
-                    <div>
-                        <label for="firstName" class="block font-semibold text-xs uppercase tracking-wider text-zinc-600 mb-2">First Name *</label>
-                        <input type="text" id="firstName" required placeholder="Juan" class="w-full px-4 py-3 rounded-xl border border-zinc-200 focus:border-[var(--nine-works-blue)] focus:ring-2 focus:ring-blue-100 outline-none transition-all text-sm">
-                    </div>
-                </div>
+        <div class="section-title">Personal Information</div>
 
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mb-5">
-                    <div>
-                        <label for="dob" class="block font-semibold text-xs uppercase tracking-wider text-zinc-600 mb-2">Date of Birth *</label>
-                        <input type="date" id="dob" required class="w-full px-4 py-3 rounded-xl border border-zinc-200 focus:border-[var(--nine-works-blue)] focus:ring-2 focus:ring-blue-100 outline-none transition-all text-sm text-zinc-700">
-                    </div>
-                    <div>
-                        <label for="age" class="block font-semibold text-xs uppercase tracking-wider text-zinc-600 mb-2">Age *</label>
-                        <input type="number" id="age" required min="4" max="99" placeholder="24" class="w-full px-4 py-3 rounded-xl border border-zinc-200 focus:border-[var(--nine-works-blue)] focus:ring-2 focus:ring-blue-100 outline-none transition-all text-sm">
-                    </div>
-                    <div>
-                        <label for="height" class="block font-semibold text-xs uppercase tracking-wider text-zinc-600 mb-2">Height *</label>
-                        <input type="text" id="height" required placeholder="e.g., 5'6&quot; or 168 cm" class="w-full px-4 py-3 rounded-xl border border-zinc-200 focus:border-[var(--nine-works-blue)] focus:ring-2 focus:ring-blue-100 outline-none transition-all text-sm">
-                    </div>
-                </div>
-
-                <!-- PARENT / GUARDIAN -->
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mb-8">
-                    <div>
-                        <label for="guardianName" class="block font-semibold text-xs uppercase tracking-wider text-zinc-600 mb-2">Parent / Guardian Full Name *</label>
-                        <input type="text" id="guardianName" required placeholder="Full Name (or N/A if 18+)" class="w-full px-4 py-3 rounded-xl border border-zinc-200 focus:border-[var(--nine-works-blue)] focus:ring-2 focus:ring-blue-100 outline-none transition-all text-sm">
-                    </div>
-                    <div>
-                        <label for="relationship" class="block font-semibold text-xs uppercase tracking-wider text-zinc-600 mb-2">Relationship *</label>
-                        <input type="text" id="relationship" required placeholder="e.g., Mother, Father (or N/A if 18+)" class="w-full px-4 py-3 rounded-xl border border-zinc-200 focus:border-[var(--nine-works-blue)] focus:ring-2 focus:ring-blue-100 outline-none transition-all text-sm">
-                    </div>
-                </div>
-
-                <!-- CONTACT DETAILS -->
-                <h2 class="text-xs font-black uppercase tracking-widest text-[var(--nine-works-blue)] border-b border-zinc-100 pb-2 mb-5">Contact Information</h2>
-
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mb-5">
-                    <div>
-                        <label for="email" class="block font-semibold text-xs uppercase tracking-wider text-zinc-600 mb-2">Email Address *</label>
-                        <input type="email" id="email" required placeholder="juan.delacruz@example.com" class="w-full px-4 py-3 rounded-xl border border-zinc-200 focus:border-[var(--nine-works-blue)] focus:ring-2 focus:ring-blue-100 outline-none transition-all text-sm">
-                    </div>
-                    <div>
-                        <label for="contact" class="block font-semibold text-xs uppercase tracking-wider text-zinc-600 mb-2">Mobile Number *</label>
-                        <input type="tel" id="contact" required placeholder="09171234567" class="w-full px-4 py-3 rounded-xl border border-zinc-200 focus:border-[var(--nine-works-blue)] focus:ring-2 focus:ring-blue-100 outline-none transition-all text-sm">
-                        <p class="text-[11px] text-zinc-400 mt-1">Format: 09XXXXXXXXX or +639XXXXXXXXX</p>
-                    </div>
-                </div>
-
-                <div class="mb-8">
-                    <label for="address" class="block font-semibold text-xs uppercase tracking-wider text-zinc-600 mb-2">Complete Address *</label>
-                    <input type="text" id="address" required placeholder="Street, Barangay, City" class="w-full px-4 py-3 rounded-xl border border-zinc-200 focus:border-[var(--nine-works-blue)] focus:ring-2 focus:ring-blue-100 outline-none transition-all text-sm">
-                </div>
-
-                <!-- BACKGROUND & SCHEDULING -->
-                <h2 class="text-xs font-black uppercase tracking-widest text-[var(--nine-works-blue)] border-b border-zinc-100 pb-2 mb-5">Experience, Socials &amp; Availability</h2>
-
-                <div class="mb-5">
-                    <label for="experience" class="block font-semibold text-xs uppercase tracking-wider text-zinc-600 mb-2">Theatre Experience *</label>
-                    <textarea id="experience" rows="3" required placeholder="List your stage productions, roles, and companies (prior experience required)" class="w-full px-4 py-3 rounded-xl border border-zinc-200 focus:border-[var(--nine-works-blue)] focus:ring-2 focus:ring-blue-100 outline-none transition-all text-sm"></textarea>
-                </div>
-
-                <!-- SOCIAL MEDIA ACCOUNTS (Auto-defaults to "None" if left empty) -->
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mb-5">
-                    <div>
-                        <label for="instagram" class="block font-semibold text-xs uppercase tracking-wider text-zinc-600 mb-2">Instagram</label>
-                        <input type="text" id="instagram" placeholder="@username" class="w-full px-4 py-3 rounded-xl border border-zinc-200 focus:border-[var(--nine-works-blue)] focus:ring-2 focus:ring-blue-100 outline-none transition-all text-sm">
-                    </div>
-                    <div>
-                        <label for="facebook" class="block font-semibold text-xs uppercase tracking-wider text-zinc-600 mb-2">Facebook</label>
-                        <input type="text" id="facebook" placeholder="Profile name or link" class="w-full px-4 py-3 rounded-xl border border-zinc-200 focus:border-[var(--nine-works-blue)] focus:ring-2 focus:ring-blue-100 outline-none transition-all text-sm">
-                    </div>
-                    <div>
-                        <label for="tiktok" class="block font-semibold text-xs uppercase tracking-wider text-zinc-600 mb-2">TikTok</label>
-                        <input type="text" id="tiktok" placeholder="@username" class="w-full px-4 py-3 rounded-xl border border-zinc-200 focus:border-[var(--nine-works-blue)] focus:ring-2 focus:ring-blue-100 outline-none transition-all text-sm">
-                    </div>
-                </div>
-
-                <div class="mb-5">
-                    <label for="skills" class="block font-semibold text-xs uppercase tracking-wider text-zinc-600 mb-2">Special Skills *</label>
-                    <input type="text" id="skills" required placeholder="e.g., Acro/Tumbling, Musical Instruments, Dialects, Gymnastics (or 'None')" class="w-full px-4 py-3 rounded-xl border border-zinc-200 focus:border-[var(--nine-works-blue)] focus:ring-2 focus:ring-blue-100 outline-none transition-all text-sm">
-                </div>
-
-                <div class="mb-8">
-                    <label for="conflicts" class="block font-semibold text-xs uppercase tracking-wider text-zinc-600 mb-2">Schedule Conflicts from January to May, 2027</label>
-                    <textarea id="conflicts" rows="2" placeholder="List any known rehearsal or performance date conflicts from Jan–May 2027 (leave blank if none)" class="w-full px-4 py-3 rounded-xl border border-zinc-200 focus:border-[var(--nine-works-blue)] focus:ring-2 focus:ring-blue-100 outline-none transition-all text-sm"></textarea>
-                </div>
-
-                <button type="submit" id="submitBtn" class="w-full py-4 bg-[var(--nine-works-blue)] text-white rounded-xl font-bold text-sm tracking-wider uppercase shadow-lg shadow-blue-500/20 hover:bg-blue-700 transition-all cursor-pointer">Register for Auditions</button>
-            </form>
-
-            <!-- Closed Notice & Actions -->
-            <div id="closedBox" class="text-center">
-                <div id="responseMessage" class="block p-6 rounded-2xl text-center text-sm font-semibold bg-slate-50 text-zinc-700 border border-slate-200 leading-relaxed">
-                    Registration is currently closed. Watch out for future audition announcements.
-                </div>
-
-                <!-- Back to Main Site Button -->
-                <div class="mt-6">
-                    <a href="https://9workstheatrical.com" class="w-full inline-flex items-center justify-center gap-2 py-4 px-6 bg-[var(--nine-works-blue)] text-white rounded-xl font-bold text-sm tracking-wider uppercase shadow-lg shadow-blue-500/20 hover:bg-blue-700 transition-all">
-                        <i class="fa-solid fa-arrow-left text-xs"></i>
-                        <span>Back to 9 Works Theatrical</span>
-                    </a>
-                </div>
-
-                <!-- Socials Button Box -->
-                <div class="mt-6 p-5 rounded-2xl bg-slate-50 border border-slate-200">
-                    <p class="text-[11px] font-black uppercase tracking-widest text-[var(--nine-works-blue)] mb-3">Follow 9 Works Theatrical</p>
-                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-                        <a href="https://www.facebook.com/9workstheatrical" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl bg-white border border-slate-200 text-zinc-700 hover:border-[var(--nine-works-blue)] hover:text-[var(--nine-works-blue)] transition-all text-xs font-bold uppercase tracking-wider">
-                            <i class="fa-brands fa-facebook-f"></i>
-                            <span>Facebook</span>
-                        </a>
-                        <a href="https://www.instagram.com/9workstheatrical" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl bg-white border border-slate-200 text-zinc-700 hover:border-[var(--nine-works-blue)] hover:text-[var(--nine-works-blue)] transition-all text-xs font-bold uppercase tracking-wider">
-                            <i class="fa-brands fa-instagram"></i>
-                            <span>Instagram</span>
-                        </a>
-                        <a href="https://www.tiktok.com/@9workstheatrical" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl bg-white border border-slate-200 text-zinc-700 hover:border-[var(--nine-works-blue)] hover:text-[var(--nine-works-blue)] transition-all text-xs font-bold uppercase tracking-wider">
-                            <i class="fa-brands fa-tiktok"></i>
-                            <span>TikTok</span>
-                        </a>
-                        <a href="https://www.youtube.com/@9workstheatrical" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl bg-white border border-slate-200 text-zinc-700 hover:border-[var(--nine-works-blue)] hover:text-[var(--nine-works-blue)] transition-all text-xs font-bold uppercase tracking-wider">
-                            <i class="fa-brands fa-youtube"></i>
-                            <span>YouTube</span>
-                        </a>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Inquiries / Support Notice -->
-            <div class="mt-8 pt-6 border-t border-zinc-100 text-center text-xs text-zinc-500 leading-relaxed">
-                Have questions or concerns? Text or message <strong class="text-zinc-700">09175545560</strong>, or reach out via <a href="https://m.me/9workstheatrical" target="_blank" class="text-[var(--nine-works-blue)] font-semibold underline hover:text-blue-700">9 Works Theatrical’s Messenger</a>.
-            </div>
+        <div class="grid-2">
+          <div class="form-group">
+            <label for="firstName">First Name <span class="req">*</span></label>
+            <input type="text" id="firstName" name="firstName" required />
+          </div>
+          <div class="form-group">
+            <label for="lastName">Last Name <span class="req">*</span></label>
+            <input type="text" id="lastName" name="lastName" required />
+          </div>
         </div>
-    </main>
 
-    <footer class="text-center mt-12 mb-6">
-        <p class="text-zinc-400 text-xs font-medium">© 2026 9 Works Theatrical. Manila, Philippines.</p>
-    </footer>
+        <div class="grid-3">
+          <div class="form-group">
+            <label for="age">Age <span class="req">*</span></label>
+            <input type="number" id="age" name="age" min="4" max="99" required />
+          </div>
+          <div class="form-group">
+            <label for="height">Height <span class="req">*</span></label>
+            <input type="text" id="height" name="height" placeholder="e.g., 5'6&quot; or 168 cm" required />
+          </div>
+          <div class="form-group">
+            <label for="dob">Date of Birth <span class="req">*</span></label>
+            <input type="date" id="dob" name="dob" required />
+          </div>
+        </div>
 
-    <script>
-        const REGISTRATION_CLOSED = true;
-        const CLOSED_MESSAGE = "Registration is currently closed. Watch out for future audition announcements.";
-        const AUDITION_API_URL = 'https://script.google.com/macros/s/AKfycbwIzXLlOViZugmypgcjo3lYrVFelS6NTflQnkP_1Pd9ghDzfUsOFJa1ozT1H4gUnksRRg/exec';
+        <div class="grid-2">
+          <div class="form-group">
+            <label for="email">Email Address <span class="req">*</span></label>
+            <input type="email" id="email" name="email" required />
+          </div>
+          <div class="form-group">
+            <label for="contact">Mobile Number <span class="req">*</span></label>
+            <input type="tel" id="contact" name="contact" placeholder="e.g., 0917 123 4567" required />
+          </div>
+        </div>
 
-        const auditionForm = document.getElementById("auditionForm");
-        const closedBox = document.getElementById("closedBox");
-        const submitBtn = document.getElementById("submitBtn");
-        const responseMsg = document.getElementById("responseMessage");
+        <div class="form-group">
+          <label for="address">Complete Address <span class="req">*</span></label>
+          <input type="text" id="address" name="address" required />
+        </div>
 
-        function applyClosedState() {
-            if (REGISTRATION_CLOSED) {
-                auditionForm.classList.add("hidden");
-                closedBox.classList.remove("hidden");
-                responseMsg.className = "block p-6 rounded-2xl text-center text-sm font-semibold bg-slate-50 text-zinc-700 border border-slate-200 leading-relaxed";
-                responseMsg.innerHTML = CLOSED_MESSAGE;
-            } else {
-                auditionForm.classList.remove("hidden");
-                closedBox.classList.add("hidden");
-                responseMsg.className = "hidden mt-6 p-6 rounded-2xl text-center text-sm font-medium";
-                responseMsg.innerHTML = "";
-            }
+        <div class="section-title">Emergency Contact / Parent or Guardian</div>
+
+        <div class="grid-2">
+          <div class="form-group">
+            <label for="guardianName">Parent / Guardian / Emergency Contact Name <span class="req">*</span></label>
+            <span class="helper">Required for all applicants (especially minors under 18).</span>
+            <input type="text" id="guardianName" name="guardianName" required />
+          </div>
+          <div class="form-group">
+            <label for="relationship">Relationship <span class="req">*</span></label>
+            <span class="helper">&nbsp;</span>
+            <input type="text" id="relationship" name="relationship" placeholder="e.g., Mother, Father, Spouse" required />
+          </div>
+        </div>
+
+        <div class="section-title">Theatre Background &amp; Skills</div>
+
+        <div class="form-group">
+          <label for="experience">Theatre / Performance Experience <span class="req">*</span></label>
+          <span class="helper">List past productions, roles, companies, or formal training. Applicants without prior experience are not eligible for this call.</span>
+          <textarea id="experience" name="experience" required></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="skills">Special Skills <span class="req">*</span></label>
+          <span class="helper">Include vocal range, dance styles, instruments, gymnastics, accents, etc.</span>
+          <textarea id="skills" name="skills" required></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="conflicts">Schedule Conflicts (January – May 2027)</label>
+          <span class="helper">List any known dates, trips, school exams, or commitments, or leave blank if none.</span>
+          <textarea id="conflicts" name="conflicts" placeholder="None"></textarea>
+        </div>
+
+        <div class="section-title">Social Media (Optional)</div>
+
+        <div class="grid-3">
+          <div class="form-group">
+            <label for="instagram">Instagram</label>
+            <input type="text" id="instagram" name="instagram" placeholder="@username" />
+          </div>
+          <div class="form-group">
+            <label for="facebook">Facebook</label>
+            <input type="text" id="facebook" name="facebook" placeholder="Profile name or link" />
+          </div>
+          <div class="form-group">
+            <label for="tiktok">TikTok</label>
+            <input type="text" id="tiktok" name="tiktok" placeholder="@username" />
+          </div>
+        </div>
+
+        <button type="submit" class="btn-submit" id="submitBtn">Submit Audition Registration</button>
+
+        <div id="statusBanner" class="status-banner" role="alert"></div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // CONFIGURATION
+    // =========================================================================
+    const SCRIPT_URL = "YOUR_WEB_APP_URL_HERE";
+    const REGISTRATION_OPEN = true; // Set to false to close/pause the form
+    const MIN_SECONDS_BEFORE_SUBMIT = 5; // Human interaction timer threshold
+
+    const formLoadTimestamp = Date.now();
+    let humanInteracted = false;
+
+    // Handle closed/hold state immediately if REGISTRATION_OPEN is false
+    if (!REGISTRATION_OPEN) {
+      document.getElementById("mainContent").innerHTML = `
+        <div class="closed-box">
+          <h2>Audition Registration Closed</h2>
+          <p>Online registration for 9 Works Theatrical auditions is currently closed.</p>
+          <p>Please follow <strong>@9workstheatrical</strong> on social media for announcements and upcoming open calls.</p>
+        </div>
+      `;
+    } else {
+      const form = document.getElementById("auditionForm");
+      const submitBtn = document.getElementById("submitBtn");
+      const statusBanner = document.getElementById("statusBanner");
+
+      // Track genuine user interaction
+      ["keydown", "pointerdown", "touchstart"].forEach((evt) => {
+        window.addEventListener(evt, () => { humanInteracted = true; }, { once: true });
+      });
+
+      function showBanner(type, htmlMessage) {
+        statusBanner.className = "status-banner " + type;
+        statusBanner.innerHTML = htmlMessage;
+        statusBanner.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
+
+      function hasValidExperienceClient(exp) {
+        const cleaned = (exp || "")
+          .toLowerCase()
+          .replace(/[^a-z0-9\s]/g, "")
+          .replace(/\s+/g, " ")
+          .trim();
+
+        if (!cleaned || cleaned.length < 3) return false;
+
+        const invalidPhrases = [
+          "none", "na", "n a", "no", "nil", "nothing", "wala", "walang",
+          "none yet", "no experience", "no theatre experience", "no theater experience",
+          "first time", "first timer", "beginner", "newbie", "zero", "not applicable"
+        ];
+
+        return !invalidPhrases.includes(cleaned);
+      }
+
+      form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        statusBanner.className = "status-banner";
+        statusBanner.innerHTML = "";
+
+        // 1. Honeypot check
+        const honeypot = document.getElementById("website_url").value.trim();
+        if (honeypot !== "") {
+          return; // Silently ignore bot submission
         }
 
-        function hasValidExperience(exp) {
-            const cleaned = (exp || "")
-                .toLowerCase()
-                .replace(/[^a-z0-9\s]/g, "")
-                .replace(/\s+/g, " ")
-                .trim();
-
-            if (!cleaned || cleaned.length < 3) return false;
-
-            const invalidPhrases = [
-                "none", "na", "n a", "no", "nil", "nothing", "wala", "walang",
-                "none yet", "no experience", "no theatre experience", "no theater experience",
-                "first time", "first timer", "beginner", "newbie", "zero", "not applicable"
-            ];
-
-            return !invalidPhrases.includes(cleaned);
+        // 2. Human interaction & minimum elapsed time check
+        const elapsedSeconds = (Date.now() - formLoadTimestamp) / 1000;
+        if (!humanInteracted || elapsedSeconds < MIN_SECONDS_BEFORE_SUBMIT) {
+          showBanner("warn", "Please take a moment to review your details before submitting.");
+          return;
         }
 
-        applyClosedState();
+        // 3. Required field check
+        if (!form.checkValidity()) {
+          form.reportValidity();
+          return;
+        }
 
-        auditionForm.addEventListener("submit", async function (e) {
-            e.preventDefault();
-            responseMsg.className = "hidden";
+        // 4. Client-side theatre experience check
+        const experienceVal = document.getElementById("experience").value.trim();
+        if (!hasValidExperienceClient(experienceVal)) {
+          showBanner(
+            "warn",
+            "Thank you for your interest in 9 Works Theatrical! Auditions for this production are currently open only to applicants with prior theatre or performance experience. We encourage you to join our upcoming workshops and future open calls!"
+          );
+          return;
+        }
 
-            if (REGISTRATION_CLOSED) {
-                applyClosedState();
-                return;
-            }
+        const payload = {
+          lastName: document.getElementById("lastName").value.trim(),
+          firstName: document.getElementById("firstName").value.trim(),
+          age: document.getElementById("age").value.trim(),
+          height: document.getElementById("height").value.trim(),
+          dob: document.getElementById("dob").value.trim(),
+          guardianName: document.getElementById("guardianName").value.trim(),
+          relationship: document.getElementById("relationship").value.trim(),
+          email: document.getElementById("email").value.trim(),
+          contact: document.getElementById("contact").value.trim(),
+          address: document.getElementById("address").value.trim(),
+          experience: experienceVal,
+          instagram: document.getElementById("instagram").value.trim(),
+          facebook: document.getElementById("facebook").value.trim(),
+          tiktok: document.getElementById("tiktok").value.trim(),
+          skills: document.getElementById("skills").value.trim(),
+          conflicts: document.getElementById("conflicts").value.trim()
+        };
 
-            // THEATRE EXPERIENCE CHECK
-            const experienceVal = document.getElementById("experience").value.trim();
-            if (!hasValidExperience(experienceVal)) {
-                closedBox.classList.remove("hidden");
-                responseMsg.className = "block mt-6 p-6 rounded-2xl text-center text-sm font-medium bg-amber-50 text-amber-900 border border-amber-200 leading-relaxed";
-                responseMsg.innerHTML = `
-                    <strong class="text-base block mb-1">Experience Requirement</strong>
-                    Thank you for your interest in 9 Works Theatrical! Auditions for this production are currently open only to applicants with prior theatre or performance experience. We warmly encourage you to watch out for our upcoming workshops and future open calls!
-                `;
-                responseMsg.scrollIntoView({ behavior: "smooth", block: "nearest" });
-                return;
-            }
+        submitBtn.disabled = true;
+        submitBtn.textContent = "Submitting Registration...";
 
-            // STRICT PHILIPPINE MOBILE NUMBER VALIDATION
-            const contactRaw = document.getElementById("contact").value.trim().replace(/[\s-]/g, "");
-            const phMobileRegex = /^(09\d{9}|\+639\d{9})$/;
-            if (!phMobileRegex.test(contactRaw)) {
-                closedBox.classList.remove("hidden");
-                responseMsg.className = "block mt-6 p-5 rounded-2xl text-center text-sm font-medium bg-rose-50 text-rose-800 border border-rose-200";
-                responseMsg.innerHTML = "<strong>Invalid Mobile Number:</strong> Please enter a valid Philippine mobile number (e.g., 09171234567 or +639171234567).";
-                return;
-            }
+        try {
+          const response = await fetch(SCRIPT_URL, {
+            method: "POST",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify(payload)
+          });
 
-            submitBtn.disabled = true;
-            submitBtn.innerText = "Registering...";
+          const result = await response.json();
 
-            try {
-                const firstNameVal = document.getElementById("firstName").value.trim();
-
-                const payload = {
-                    lastName: document.getElementById("lastName").value.trim(),
-                    firstName: firstNameVal,
-                    age: document.getElementById("age").value.trim(),
-                    height: document.getElementById("height").value.trim(),
-                    dob: document.getElementById("dob").value,
-                    guardianName: document.getElementById("guardianName").value.trim(),
-                    relationship: document.getElementById("relationship").value.trim(),
-                    email: document.getElementById("email").value.trim(),
-                    contact: contactRaw,
-                    address: document.getElementById("address").value.trim(),
-                    experience: experienceVal,
-                    instagram: document.getElementById("instagram").value.trim() || "None",
-                    facebook: document.getElementById("facebook").value.trim() || "None",
-                    tiktok: document.getElementById("tiktok").value.trim() || "None",
-                    skills: document.getElementById("skills").value.trim(),
-                    conflicts: document.getElementById("conflicts").value.trim() || "None"
-                };
-
-                const res = await fetch(AUDITION_API_URL, {
-                    method: "POST",
-                    body: JSON.stringify(payload)
-                });
-
-                const data = await res.json();
-
-                if (data.status === "success") {
-                    auditionForm.reset();
-                    const isWaitlist = data.queueStatus === "Waitlist";
-                    closedBox.classList.remove("hidden");
-                    responseMsg.className = "block mt-6 p-6 rounded-2xl text-center text-sm font-medium bg-emerald-50 text-emerald-800 border border-emerald-200";
-                    
-                    responseMsg.innerHTML = `
-                        <strong class="text-base">Registration Successful!</strong><br>
-                        Thank you, ${firstNameVal}. Your Audition Number is:<br>
-                        <strong class="text-3xl text-emerald-900 my-2 inline-block font-extrabold">${data.slot}</strong><br>
-                        <div class="mt-2 p-3 bg-white/80 rounded-xl border border-emerald-100">
-                            <span class="text-xs uppercase tracking-wider text-emerald-700 block">Assigned Schedule</span>
-                            <strong class="text-base text-emerald-950">${data.timeSlot}</strong>
-                        </div>
-                        <span class="block mt-3 font-semibold text-emerald-900">
-                            ${isWaitlist ? "You are currently on our priority waitlist. We will contact you as soon as a slot opens up!" : "Please arrive at least 30 minutes before your assigned Time Slot."}
-                        </span>
-                        <span class="block mt-2 font-semibold text-emerald-950">
-                            Please bring a copy of your latest CV/Resume and Headshot Photo with you.
-                        </span>
-                        <span class="block mt-3 text-xs text-emerald-700">
-                            Questions or concerns? Text/message <strong>09175545560</strong> or <a href="https://m.me/9workstheatrical" target="_blank" class="underline font-bold">9 Works Theatrical’s Messenger</a>.
-                        </span>
-                    `;
-                } else if (data.status === "ineligible") {
-                    closedBox.classList.remove("hidden");
-                    responseMsg.className = "block mt-6 p-6 rounded-2xl text-center text-sm font-medium bg-amber-50 text-amber-900 border border-amber-200 leading-relaxed";
-                    responseMsg.innerHTML = `<strong class="text-base block mb-1">Experience Requirement</strong>${data.message}`;
-                } else if (data.status === "duplicate") {
-                    closedBox.classList.remove("hidden");
-                    responseMsg.className = "block mt-6 p-5 rounded-2xl text-center text-sm font-medium bg-amber-50 text-amber-900 border border-amber-200";
-                    responseMsg.innerHTML = `<strong>Already Registered:</strong> ${data.message}<br><span class="text-xs mt-1 block">If you need to update your details, please text 09175545560 or message us on Messenger.</span>`;
-                } else {
-                    throw new Error(data.message || "Something went wrong.");
-                }
-            } catch (error) {
-                console.error("Submission error:", error);
-                closedBox.classList.remove("hidden");
-                responseMsg.className = "block mt-6 p-5 rounded-2xl text-center text-sm font-medium bg-rose-50 text-rose-800 border border-rose-200";
-                responseMsg.innerHTML = "<strong>Error:</strong> Failed to submit registration. Please try again or message 09175545560 for assistance.";
-            } finally {
-                if (!REGISTRATION_CLOSED) {
-                    submitBtn.disabled = false;
-                    submitBtn.innerText = "Register for Auditions";
-                }
-            }
-        });
-    </script>
+          if (result.status === "success") {
+            const isWaitlist = (result.queueStatus || "").toLowerCase() === "waitlist";
+            form.reset();
+            showBanner(
+              "success",
+              `<strong>Registration Confirmed!</strong><br>
+              Thank you, ${payload.firstName}. Please save or screenshot your audition details below:
+              <div class="slot-card">
+                <div><strong>Audition Number:</strong> <span class="slot-num">${result.slot}</span></div>
+                <div style="margin-top:4px;"><strong>Assigned Schedule:</strong> ${result.timeSlot}</div>
+                ${isWaitlist ? '<div style="margin-top:6px; font-size:0.88rem; color:#7a4f01;">You are currently on the Waitlist. We will contact you if a slot opens up.</div>' : ""}
+              </div>`
+            );
+          } else if (result.status === "duplicate") {
+            showBanner("warn", result.message || "This email address or contact number has already been registered.");
+          } else if (result.status === "ineligible") {
+            showBanner("warn", result.message || "Prior theatre or performance experience is required for this audition.");
+          } else {
+            showBanner("error", "Something went wrong while saving your registration. Please try again. (" + (result.message || "Unknown error") + ")");
+          }
+        } catch (err) {
+          showBanner("error", "Network error submitting your registration. Please check your connection and try again.");
+        } finally {
+          submitBtn.disabled = false;
+          submitBtn.textContent = "Submit Audition Registration";
+        }
+      });
+    }
+  </script>
 </body>
 </html>
